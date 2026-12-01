@@ -251,7 +251,7 @@
     { nome: "Gestão Airbnb",       link: "https://juliamarinhorms-ai.github.io/Gest-o-Airbnb/", nota: "Hospedagem",     cor: "--cerulean", texto: "#1D120E", pos: "46%" },
     { nome: "ArqControl",          link: "https://juliamarinhorms-ai.github.io/ArqControl/", nota: "Escritório",     cor: "--sceptre",  texto: "#F3E5C2", pos: "33%" },
     { nome: "Site JM Arquitetura", link: "",                                              nota: "Portfólio",      cor: "--yellow",   texto: "#1D120E", pos: "40%" },
-    { nome: "Link na Bio Arq",     link: "",                                              nota: "Redes sociais",  cor: "--java",     texto: "#F3E5C2", pos: "22%" },
+    { nome: "Link na Bio Arq",     link: "https://juliamarinhorms-ai.github.io/Link-na-Bio/", nota: "Redes sociais",  cor: "--java",     texto: "#F3E5C2", pos: "22%" },
   ];
 
   /* Atalhos do rodapé: no computador abrem a versão web; no celular, o app. */
@@ -283,7 +283,7 @@
   PASTAS.forEach((p, i) => {
     const ativa = Boolean(p.link);
     const ultima = i === PASTAS.length - 1;
-    const el = document.createElement(ativa && !ultima ? "a" : "div");
+    const el = document.createElement(ativa ? "a" : "div");
     el.className = "folder" + (ativa ? "" : " soon") + (ultima ? " last" : "");
     el.style.setProperty("--c", `var(${p.cor})`);
     el.style.setProperty("--fg", p.texto);
@@ -291,7 +291,7 @@
     el.style.setProperty("--i", i);
     el.style.zIndex = i + 1;
 
-    if (ativa && !ultima) {
+    if (ativa) {
       el.href = p.link;
       el.target = "_blank";
       el.rel = "noopener";
@@ -303,7 +303,7 @@
     const num = String(i + 1).padStart(2, "0");
     const abrir = `Abrir <span aria-hidden="true">→</span>`;
     const acao = ativa
-      ? (ultima ? `<a class="open inner" href="${p.link}" target="_blank" rel="noopener">${abrir}</a>` : `<span class="open">${abrir}</span>`)
+      ? `<span class="open">${abrir}</span>`
       : `<span class="stamp">Em breve</span>`;
 
     const conteudo = `
@@ -320,7 +320,7 @@
       </div>` : "";
 
     el.innerHTML = `
-      <div class="tab">${ativa && ultima ? `<a class="inner" href="${p.link}" target="_blank" rel="noopener">${p.nome}</a>` : p.nome}</div>
+      <div class="tab">${p.nome}</div>
       <div class="body">${ultima ? conteudo + rodape : conteudo}</div>`;
 
     drawer.appendChild(el);
